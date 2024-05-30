@@ -61,10 +61,10 @@
 #' @importFrom methods is
 #' @useDynLib mosum, .registration = TRUE
 #' @export
-multiscale.bottomUp <- function(x, G=bandwidths.default(length(x), G.min = max(20, ceiling(0.05*length(x)))), 
+multiscale.bottomUp <- function(x, G = bandwidths.default(length(x), G.min = max(20, ceiling(0.05*length(x)))), 
                                 threshold = c('critical.value', 'custom'), 
-                                alpha=0.1, threshold.function = NULL, eta=0.4, 
-                                do.confint=FALSE, level=0.05, N_reps=1000, ...) {
+                                alpha = 0.1, threshold.function = NULL, eta = 0.4, 
+                                do.confint = FALSE, level = 0.05, N_reps = 1000, ...) {
   
   threshold <- match.arg(threshold)
 
@@ -143,21 +143,21 @@ multiscale.bottomUp <- function(x, G=bandwidths.default(length(x), G.min = max(2
   G <- as.vector(grid$grid[, 1])
   if(!abs.bandwidth) G <- floor(n*G)
   
-  ret <- structure(list(x=x,
-                        cpts=as.numeric(cpts[, 1]), 
-                        cpts.info=cpts,
-                        pooled.cpts=sort(unique(cpts.complete)), 
-                        G=G,
-                        alpha=alpha,
-                        threshold=threshold,
-                        threshold.function=threshold.function,
-                        criterion='eta',
-                        eta=eta,
-                        do.confint=FALSE,
-                        ci=NA), # note 
-                   class='multiscale.cpts')
+  ret <- structure(list(x = x,
+                        cpts = as.numeric(cpts[, 1]), 
+                        cpts.info = cpts,
+                        pooled.cpts = sort(unique(cpts.complete)), 
+                        G = G,
+                        alpha = alpha,
+                        threshold = threshold,
+                        threshold.function = threshold.function,
+                        criterion = 'eta',
+                        eta = eta,
+                        do.confint = FALSE,
+                        ci = NA), # note 
+                   class = 'multiscale.cpts')
   if (do.confint) {
-    ret$ci <- confint.multiscale.cpts(ret, level=level, N_reps=N_reps)
+    ret$ci <- confint.multiscale.cpts(ret, level = level, N_reps = N_reps)
     ret$do.confint <- TRUE
   }
   ret

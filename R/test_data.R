@@ -43,16 +43,16 @@
 #' lines(td$mu, col = 2, lwd = 2, lty = 2)
 #' @importFrom stats rnorm
 #' @export
-testData <- function(model=c('custom', 'blocks', 'fms', 'mix', 'stairs10', 'teeth10'),
-                                           lengths=NULL, means=NULL, sds=NULL,
-                                           rand.gen=rnorm, seed=NULL, ...) {
+testData <- function(model = c('custom', 'blocks', 'fms', 'mix', 'stairs10', 'teeth10'),
+                     lengths = NULL, means = NULL, sds = NULL,
+                     rand.gen = rnorm, seed = NULL, ...) {
   
   model <- match.arg(model)
   
   if (!is.null(seed)) {
     set.seed(seed)
   }
-  signal <- testSignal(model=model, lengths=lengths, means=means, sds=sds)
+  signal <- testSignal(model = model, lengths = lengths, means = means, sds = sds)
   n <- length(signal$mu_t)
   ts <- signal$mu_t + rand.gen(n, ...)*signal$sigma_t
   return(list(x = ts, mu = signal$mu_t, sigma = signal$sigma_t, cpts = which(diff(signal$mu_t) != 0)))
@@ -78,8 +78,11 @@ testData <- function(model=c('custom', 'blocks', 'fms', 'mix', 'stairs10', 'teet
 #' Wild Binary Segmentation for Multiple Change-Point Detection.
 #' \emph{The Annals of Statistics}, Volume 42, Number 6, pp. 2243-2281.
 #' @keywords internal 
-testSignal <- function(model=c('custom', 'blocks', 'fms', 'mix', 'stairs10', 'teeth10')[1],
-                                       lengths=NULL, means=NULL, sds=NULL) {
+testSignal <- function(model = c('custom', 'blocks', 'fms', 'mix', 'stairs10', 'teeth10'),
+                       lengths = NULL, means = NULL, sds = NULL) {
+  
+  model <- match.arg(model)
+  
   if (model=='blocks') {
     res <- modelSignal.blocks()
   } else if (model=='fms') {

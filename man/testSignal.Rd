@@ -5,7 +5,7 @@
 \title{Piecewise constant test signal}
 \usage{
 testSignal(
-  model = c("custom", "blocks", "fms", "mix", "stairs10", "teeth10")[1],
+  model = c("custom", "blocks", "fms", "mix", "stairs10", "teeth10"),
   lengths = NULL,
   means = NULL,
   sds = NULL

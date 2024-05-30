@@ -31,7 +31,7 @@
 #' @useDynLib mosum, .registration = TRUE
 #' @method confint mosum.cpts
 #' @export
-confint.mosum.cpts <- function(object, parm = "cpts", level=0.05, N_reps=1000, ...) {
+confint.mosum.cpts <- function(object, parm = "cpts", level = 0.05, N_reps = 1000, ...) {
   stopifnot(is(object, 'mosum.cpts'))
   stopifnot(parm=='cpts')
   if (object$do.confint) {
@@ -82,7 +82,7 @@ confint.mosum.cpts <- function(object, parm = "cpts", level=0.05, N_reps=1000, .
 #' @useDynLib mosum, .registration = TRUE
 #' @method confint multiscale.cpts
 #' @export
-confint.multiscale.cpts <- function(object, parm='cpts', level=0.05, N_reps=1000, ...) {
+confint.multiscale.cpts <- function(object, parm = 'cpts', level = 0.05, N_reps = 1000, ...) {
   stopifnot(is(object, 'multiscale.cpts'))
   stopifnot(parm=='cpts')
   if (object$do.confint) {

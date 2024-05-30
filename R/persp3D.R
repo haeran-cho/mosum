@@ -44,13 +44,13 @@
 #' @importFrom RColorBrewer brewer.pal brewer.pal.info
 #' @importFrom methods is
 #' @export
-persp3D.multiscaleMosum <- function(x, mosum.args=list(), 
+persp3D.multiscaleMosum <- function(x, mosum.args = list(), 
                                     threshold = c('critical.value', 'custom'),
-                                    alpha=0.1, threshold.function = NULL,
-                                    pal.name='YlOrRd',
-                                    expand=.2, theta=120, phi=20, xlab='G', 
-                                    ylab='time', zlab='MOSUM', ticktype='detailed', 
-                                    NAcol='#800000FF', ...) {
+                                    alpha = 0.1, threshold.function = NULL,
+                                    pal.name = 'YlOrRd',
+                                    expand = .2, theta = 120, phi = 20, xlab = 'G', 
+                                    ylab = 'time', zlab = 'MOSUM', ticktype = 'detailed', 
+                                    NAcol = '#800000FF', ...) {
   
   threshold <- match.arg(threshold)
   
@@ -66,7 +66,7 @@ persp3D.multiscaleMosum <- function(x, mosum.args=list(),
   G <- 8:floor(3*sqrt(n))
   
   if (is(G, 'integer') || is(G, 'numeric')) {
-    grid <- multiscale.grid(G, method='concatenate')
+    grid <- multiscale.grid(G, method = 'concatenate')
   } else stop('Expecting a vector of numbers')
 
   # Collect all statistics for visualization

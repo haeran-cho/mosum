@@ -32,8 +32,8 @@
 #' @importFrom Rcpp evalCpp
 #' @useDynLib mosum, .registration = TRUE
 #' @keywords internal 
-mosum.stat <- function(x, G, G.right=NA, var.est.method='mosum', 
-                  var.custom=NULL, boundary.extension=TRUE) {
+mosum.stat <- function(x, G, G.right = NA, var.est.method = 'mosum', 
+                  var.custom = NULL, boundary.extension = TRUE) {
   n <- length(x)
   symmetric <- is.na(G.right)
   
@@ -164,8 +164,8 @@ mosum.stat <- function(x, G, G.right=NA, var.est.method='mosum',
 #' @importFrom stats plot.ts time
 #' @importFrom methods is
 #' @keywords internal
-plot.mosum.stat <- function(m, alpha=0.05, critical.value.col='blue', 
-                       xlab='Time', ...) {
+plot.mosum.stat <- function(m, alpha = 0.05, critical.value.col = 'blue', 
+                       xlab = 'Time', ...) {
   if (is(m$x, 'ts')) {
     x_plot <- as.numeric(time(m$x))
   } else {

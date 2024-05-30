@@ -463,10 +463,15 @@ detect.interval <- function(all.cpts, est.cpts) {
 #' @importFrom grDevices rainbow
 #' @importFrom graphics abline axis plot points rect segments par lines
 #' @export
-plot.multiscale.cpts <- function(x, display = c('data', 'significance')[1],
-                                 shaded=c('CI', 'bandwidth', 'none')[1], 
-                                 level=0.05, N_reps=1000, 
-                                 CI = c('pw', 'unif')[1], xlab = 'Time', ...) {
+plot.multiscale.cpts <- function(x, display = c('data', 'significance'),
+                                 shaded = c('CI', 'bandwidth', 'none'), 
+                                 level = 0.05, N_reps = 1000, 
+                                 CI = c('pw', 'unif'), xlab = 'Time', ...) {
+  
+  display <- match.arg(display)
+  shaded <- match.arg(shaded)
+  CI <- match.arg(CI)
+  
   if (shaded=='bandwidth') {
     main <- 'Change point estimators and detection intervals'
   } else if (shaded=='CI') {

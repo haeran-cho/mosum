@@ -17,7 +17,7 @@
 #' @examples 
 #' bandwidths.default(1000, 10, 10, 200)
 #' @export
-bandwidths.default <- function(n, d.min=10, G.min=10, G.max=min(n/2, n^(2/3))) {
+bandwidths.default <- function(n, d.min = 10, G.min = 10, G.max = min(n/2, n^(2/3))) {
   G_0 <- G_1 <- max(G.min, round(2/3*d.min))
   G <- c(G_0, G_1)
   j <- 3

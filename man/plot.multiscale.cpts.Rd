@@ -6,11 +6,11 @@
 \usage{
 \method{plot}{multiscale.cpts}(
   x,
-  display = c("data", "significance")[1],
-  shaded = c("CI", "bandwidth", "none")[1],
+  display = c("data", "significance"),
+  shaded = c("CI", "bandwidth", "none"),
   level = 0.05,
   N_reps = 1000,
-  CI = c("pw", "unif")[1],
+  CI = c("pw", "unif"),
   xlab = "Time",
   ...
 )
