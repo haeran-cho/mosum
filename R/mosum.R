@@ -76,6 +76,7 @@ mosum <- function(x, G, G.right = G,
                       threshold.custom = NULL, criterion = c('eta', 'epsilon'), 
                       eta = 0.4, epsilon = 0.2, do.confint = FALSE, 
                       level = 0.05, N_reps = 1000) {
+  if (NCOL(x) > 1) stop('Expecting univariate data; for multivariate data, use mosum.mv()')
   
   var.est.method <- match.arg(var.est.method)
   threshold <- match.arg(threshold)
