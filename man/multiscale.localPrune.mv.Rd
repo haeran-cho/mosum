@@ -17,9 +17,8 @@ multiscale.localPrune.mv(
   criterion = c("eta", "epsilon"),
   eta = 0.4,
   epsilon = 0.2,
-  cov.method = c("Ledoit-Wolf", "switch", "manual.centering", "manual.centering.diag",
-    "Ledoit-Wolf_identity", "Ledoit-Wolf_spherical", "identity", "custom"),
-  BIC.matrix = NULL,
+  standard.est.method = c("shrinkage", "sample.cov", "sample.cov.diag", "custom"),
+  standard.custom = NULL,
   rule = c("jump", "pval"),
   penalty = c("log", "polynomial"),
   pen.exp = 1.01
@@ -66,26 +65,22 @@ threshold of significance for different bandwidths \code{(G_l, G_r)}; use iff \c
 
 \item{eta, epsilon}{see \link[mosum]{mosum.mv}}
 
-\item{cov.method}{string specifying how the data is standardised for the evaluation of the Schwarz criterion
-in each local environment, i.e. the choice of the standardization matrix. The covariance is estimated from the data in the local environment
-after centering each segment (as given by the change point candidates).
-Possible values are
+\item{standard.est.method}{string specifying how the data is standardised for the evaluation of the Schwarz criterion
+in each local environment. The covariance matrix is estimated from the data in the local environment
+after centering each segment (as given by the change point candidates), and the data are multiplied
+by its inverse square root. Possible values are
 \itemize{
-   \item{\code{"Ledoit-Wolf"}}{(default) linear shrinkage estimator which shrinks the sample covariance matrix
-   towards its diagonal with data-driven weights (Ledoit and Wolf, 2004); recommended in Section 4 of the reference
-   as a numerically stable choice across dimensions}
-   \item{\code{"switch"}}{sample covariance matrix; if it is (close to) singular,
-   the diagonal of the sample covariance matrix is used instead}
-   \item{\code{"manual.centering"}}{sample covariance matrix; an error is raised if it is (close to) singular}
-   \item{\code{"manual.centering.diag"}}{diagonal of the sample covariance matrix}
-   \item{\code{"Ledoit-Wolf_identity"}}{Ledoit-Wolf shrinkage estimator with identity target}
-   \item{\code{"Ledoit-Wolf_spherical"}}{Ledoit-Wolf shrinkage estimator with spherical (scaled identity) target}
-   \item{\code{"identity"}}{no standardisation}
-   \item{\code{"custom"}}{a fixed covariance matrix parsed with \code{BIC.matrix}}
+   \item{\code{"shrinkage"}}{(default) linear shrinkage estimator of Ledoit and Wolf (2004), which shrinks
+   the sample covariance matrix towards its diagonal with a data-driven weight;
+   recommended in Section 4 of the reference as a numerically stable choice across dimensions}
+   \item{\code{"sample.cov"}}{sample covariance matrix; if it is (close to) singular,
+   i.e. its minimum eigenvalue does not exceed \code{1e-10}, its diagonal is used instead}
+   \item{\code{"sample.cov.diag"}}{diagonal of the sample covariance matrix}
+   \item{\code{"custom"}}{a fixed covariance matrix parsed with \code{standard.custom}}
 }
 For univariate data (\code{p = 1}), the standardisation does not affect the outcome and is skipped}
 
-\item{BIC.matrix}{a symmetric, positive definite \code{p x p} matrix; use iff \code{cov.method = "custom"}}
+\item{standard.custom}{a symmetric, positive definite \code{p x p} matrix; use iff \code{standard.est.method = "custom"}}
 
 \item{rule}{string for the choice of sorting criterion for change point candidates in merging step.
 Possible values are:
@@ -112,7 +107,7 @@ S3 object of class \code{multiscale.mv.cpts}, which contains the following field
    \item{G}{bandwidths}
    \item{var.est.method, threshold, alpha, threshold.function}{input parameters}
    \item{criterion, eta, epsilon}{input parameters}
-   \item{cov.method, rule, penalty, pen.exp}{input parameters}
+   \item{standard.est.method, rule, penalty, pen.exp}{input parameters}
 }
 \description{
 Multiscale multivariate MOSUM procedure with (possibly) asymmetric bandwidths

@@ -110,18 +110,52 @@ test_that('epsilon criterion: set of change points increases with decreasing eps
   }
 })
 
-test_that('all covariance methods for pruning run', {
+test_that('all standardisation methods for pruning run', {
   x <- gen_mv(600, 3, 7)
-  for (cm in c('switch', 'manual.centering', 'manual.centering.diag', 'Ledoit-Wolf',
-               'Ledoit-Wolf_identity', 'Ledoit-Wolf_spherical', 'identity')) {
+  for (sm in c('shrinkage', 'sample.cov', 'sample.cov.diag')) {
     for (rule in c('jump', 'pval')) {
-      mlp <- multiscale.localPrune.mv(x, cov.method = cm, rule = rule)
+      mlp <- multiscale.localPrune.mv(x, standard.est.method = sm, rule = rule)
       expect_is(mlp, 'multiscale.mv.cpts')
       expect_true(all(mlp$cpts %in% mlp$pooled.cpts))
     }
   }
-  mlp <- multiscale.localPrune.mv(x, cov.method = 'custom', BIC.matrix = diag(3))
-  expect_equal(mlp$cpts, multiscale.localPrune.mv(x, cov.method = 'identity')$cpts)
+  # custom standardisation with the identity matrix: no standardisation
+  mlp <- multiscale.localPrune.mv(x, standard.est.method = 'custom', standard.custom = diag(3))
+  expect_is(mlp, 'multiscale.mv.cpts')
+  expect_error(multiscale.localPrune.mv(x, standard.est.method = 'custom'), 'standard.custom')
+  expect_error(multiscale.localPrune.mv(x, cov.method = 'switch'))
+})
+
+test_that('standardisation for the Schwarz criterion', {
+  set.seed(5)
+  xt <- matrix(rnorm(3 * 200), 3, 200) * c(1, 2, 3)
+  ind <- c(0, 80, 200)
+  xc <- xt
+  xc[, 1:80] <- xc[, 1:80] - rowMeans(xc[, 1:80])
+  xc[, 81:200] <- xc[, 81:200] - rowMeans(xc[, 81:200])
+  S <- cov(t(xc))
+  # sample.cov: S^{-1/2} X
+  z <- mosum:::mv.standardise('sample.cov', xt, ind)
+  expect_equal(tcrossprod(z[, 1:80] - rowMeans(z[, 1:80])) + tcrossprod(z[, 81:200] - rowMeans(z[, 81:200])),
+               diag(199, 3), tolerance = 1e-8, check.attributes = FALSE)
+  # sample.cov.diag: D^{-1/2} X
+  expect_equal(mosum:::mv.standardise('sample.cov.diag', xt, ind), xt / sqrt(diag(S)))
+  # custom
+  Sig <- matrix(c(2, .5, 0, .5, 1, 0, 0, 0, 1), 3)
+  e <- eigen(Sig)
+  expect_equal(mosum:::mv.standardise('custom', xt, ind, Sig),
+               e$vectors %*% diag(1 / sqrt(e$values)) %*% t(e$vectors) %*% xt)
+  # shrinkage: Ledoit-Wolf (2004) weight towards the diagonal
+  n <- 200
+  b2 <- sum(sapply(1:n, function(t) sum((tcrossprod(xc[, t]) - S)^2))) / (n - 1)^2
+  g2 <- sum((S - diag(diag(S)))^2)
+  rho <- min(1, b2 / g2)
+  expect_equal(mosum:::lw.cov(t(xc)), rho * diag(diag(S)) + (1 - rho) * S, tolerance = 1e-2)
+  # sample.cov falls back to the diagonal for a singular sample covariance matrix
+  xs <- rbind(xt[1:2, ], xt[1, ])
+  expect_equal(mosum:::mv.standardise('sample.cov', xs, ind), xs / sqrt(apply(
+    cbind(xs[, 1:80] - rowMeans(xs[, 1:80]), xs[, 81:200] - rowMeans(xs[, 81:200])), 1, var)))
+  expect_error(mosum:::mv.standardise('custom', xs, ind, matrix(1, 3, 3)), 'not positive definite')
 })
 
 test_that('manual thinning of conflicting candidates', {
@@ -130,12 +164,12 @@ test_that('manual thinning of conflicting candidates', {
   cpts <- c(140, 145, 148, 150, 151, 155, 160, 300)
   all.cpts <- cbind(cpts, 50, 50, 100, 0.01, seq(1, 2, length.out = length(cpts)))
   for (max.cand in c(2, 4)) {
-    expect_warning(lp <- mosum:::local.prune.mv(t(x), all.cpts, 'jump', TRUE, 1.01, 'switch', NULL,
+    expect_warning(lp <- mosum:::local.prune.mv(t(x), all.cpts, 'jump', TRUE, 1.01, 'sample.cov', NULL,
                                                 max.cand = max.cand), 'thinning manually')
     expect_true(all(lp$est.cpts %in% cpts))
   }
   # no thinning required with the default limit
-  expect_silent(lp <- mosum:::local.prune.mv(t(x), all.cpts, 'jump', TRUE, 1.01, 'switch', NULL))
+  expect_silent(lp <- mosum:::local.prune.mv(t(x), all.cpts, 'jump', TRUE, 1.01, 'sample.cov', NULL))
   expect_true(all(lp$est.cpts %in% cpts))
 })
 
@@ -162,7 +196,7 @@ test_that('default weight matrix and standardization follow the recommendations'
     x <- gen_mv(400, p, 20 + p)
     mlp <- multiscale.localPrune.mv(x)
     expect_equal(mlp$var.est.method, if (p == 1) 'mosum.diagonal' else if (p <= 3) c('mosum.diagonal', 'mosum.full') else 'mosum.diagonal')
-    expect_equal(mlp$cov.method, 'Ledoit-Wolf')
+    expect_equal(mlp$standard.est.method, 'shrinkage')
     expect_equal(mlp$G[1], 10)
   }
   expect_equal(multiscale.localPrune.mv(gen_mv(600, 12, 30))$G[1], 12)
