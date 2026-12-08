@@ -18,6 +18,7 @@ To install the latest version from GitHub:
 
 ```
 devtools::install_github("https://github.com/haeran-cho/mosum")
+```
 
 ## Acknowledgement
 
