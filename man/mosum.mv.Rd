@@ -11,7 +11,7 @@ mosum.mv(
   var.est.method = c("mosum.diagonal", "mosum.full", "custom"),
   var.custom = NULL,
   boundary.extension = TRUE,
-  threshold = c("leadbetter_TE", "leadbetter_full", "steinebach", "custom"),
+  threshold = c("LHD-AP", "HD-AP", "FD-EX", "custom"),
   alpha = 0.05,
   threshold.custom = NULL,
   criterion = c("eta", "epsilon"),
@@ -41,7 +41,11 @@ possible values are
    requires \code{min(G, G.right) > p} and may be unstable for moderate to large \code{p}}
    \item{\code{"custom"}}{a single, fixed \code{p x p} covariance matrix is to be parsed by the user
    with \code{var.custom}}
-}}
+}
+The weight matrix of the MOSUM statistic is the inverse of the estimated covariance matrix.
+For candidate generation with multiple bandwidths, using both \code{"mosum.full"} and \code{"mosum.diagonal"}
+is recommended when \code{p <= 3}, and \code{"mosum.diagonal"} only when \code{p >= 4},
+see Section 3.2 of the reference and \link[mosum]{multiscale.localPrune.mv}}
 
 \item{var.custom}{a symmetric, positive definite \code{p x p} matrix;
 use iff \code{var.est.method = "custom"}}
@@ -49,15 +53,23 @@ use iff \code{var.est.method = "custom"}}
 \item{boundary.extension}{a logical value indicating whether the boundary
 values should be filled-up with CUSUM values}
 
-\item{threshold}{string indicating which threshold should be used to determine significance.
-Possible values are
+\item{threshold}{string indicating which threshold should be used to determine significance;
+with \code{G = min(G, G.right)}, \code{K = min(G, G.right)/max(G, G.right)} and \code{e = -log(-log(1 - alpha))},
+possible values are
 \itemize{
-   \item{\code{"leadbetter_TE"}}{(default) Taylor expansion of the threshold derived from the asymptotic
-   distribution at the significance level \code{alpha}}
-   \item{\code{"leadbetter_full"}}{the threshold derived from the asymptotic distribution
-   at the significance level \code{alpha}, without Taylor expansion}
-   \item{\code{"steinebach"}}{the multivariate extension of the asymptotic critical value
-   used by \link[mosum]{mosum}}
+   \item{\code{"LHD-AP"}}{(default) Linearized High-Dimensional Approximate threshold
+   \code{sqrt(p) + sqrt(log(n/G)) + (log(log(n/G))/2 + log(2(K^2 + K + 1)/((K + 1)sqrt(pi))) + e)/(2 sqrt(log(n/G)))},
+   obtained by a Taylor expansion of the HD-AP threshold. It always yields fewer false positives than HD-AP
+   and shows good finite sample behaviour regardless of \code{p}, although it does not
+   control the family-wise error rate asymptotically. Recommended with \code{alpha = 0.05}, see Section 3.1 of the reference}
+   \item{\code{"HD-AP"}}{High-Dimensional Approximate threshold
+   \code{sqrt(p + sqrt(p)(e/sqrt(log(n/G)) + 2 sqrt(log(n/G)) + (log(log(n/G))/2 + log(2(K^2 + K + 1)/((K + 1)sqrt(pi))))/sqrt(log(n/G))))},
+   which approximates the asymptotic threshold in settings where \code{p} is large; it is expected to give a good
+   approximation to the quantiles of the maximum of the MOSUM statistic only when \code{n}, \code{G} and \code{p} are large}
+   \item{\code{"FD-EX"}}{Fixed-Dimension Exact threshold, obtained from extreme-value asymptotics with fixed \code{p};
+   it asymptotically controls the family-wise error rate at level \code{alpha} and coincides with
+   \link[mosum]{mosum.criticalValue} for \code{p = 1}. However, it does not increase with \code{p}
+   (and can even become negative), so that it does not control false positives in finite samples of multivariate data}
    \item{\code{"custom"}}{a user-defined numerical value parsed with \code{threshold.custom}}
 }}
 
@@ -92,7 +104,7 @@ S3 object of class \code{mosum.mv.cpts}, which contains the following fields:
    \item{criterion, eta, epsilon}{input parameters}
    \item{cpts}{a vector containing the estimated change point locations}
    \item{cpts.info}{data frame containing information about change point estimators including detection bandwidths,
-   approximate p-values for the corresponding MOSUM statistics (derived from the threshold \code{"leadbetter_TE"}) and (scaled) size of jumps}
+   approximate p-values for the corresponding MOSUM statistics (derived from the LHD-AP threshold) and (scaled) size of jumps}
 }
 \description{
 Computes the multivariate MOSUM detector, detects (multiple) change points

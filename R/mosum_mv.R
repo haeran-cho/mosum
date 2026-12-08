@@ -21,19 +21,31 @@
 #'    \item{\code{"custom"}}{a single, fixed \code{p x p} covariance matrix is to be parsed by the user
 #'    with \code{var.custom}}
 #' }
+#' The weight matrix of the MOSUM statistic is the inverse of the estimated covariance matrix.
+#' For candidate generation with multiple bandwidths, using both \code{"mosum.full"} and \code{"mosum.diagonal"}
+#' is recommended when \code{p <= 3}, and \code{"mosum.diagonal"} only when \code{p >= 4},
+#' see Section 3.2 of the reference and \link[mosum]{multiscale.localPrune.mv}
 #' @param var.custom a symmetric, positive definite \code{p x p} matrix;
 #' use iff \code{var.est.method = "custom"}
 #' @param boundary.extension a logical value indicating whether the boundary
 #' values should be filled-up with CUSUM values
-#' @param threshold string indicating which threshold should be used to determine significance.
-#' Possible values are
+#' @param threshold string indicating which threshold should be used to determine significance;
+#' with \code{G = min(G, G.right)}, \code{K = min(G, G.right)/max(G, G.right)} and \code{e = -log(-log(1 - alpha))},
+#' possible values are
 #' \itemize{
-#'    \item{\code{"leadbetter_TE"}}{(default) Taylor expansion of the threshold derived from the asymptotic
-#'    distribution at the significance level \code{alpha}}
-#'    \item{\code{"leadbetter_full"}}{the threshold derived from the asymptotic distribution
-#'    at the significance level \code{alpha}, without Taylor expansion}
-#'    \item{\code{"steinebach"}}{the multivariate extension of the asymptotic critical value
-#'    used by \link[mosum]{mosum}}
+#'    \item{\code{"LHD-AP"}}{(default) Linearized High-Dimensional Approximate threshold
+#'    \code{sqrt(p) + sqrt(log(n/G)) + (log(log(n/G))/2 + log(2(K^2 + K + 1)/((K + 1)sqrt(pi))) + e)/(2 sqrt(log(n/G)))},
+#'    obtained by a Taylor expansion of the HD-AP threshold. It always yields fewer false positives than HD-AP
+#'    and shows good finite sample behaviour regardless of \code{p}, although it does not
+#'    control the family-wise error rate asymptotically. Recommended with \code{alpha = 0.05}, see Section 3.1 of the reference}
+#'    \item{\code{"HD-AP"}}{High-Dimensional Approximate threshold
+#'    \code{sqrt(p + sqrt(p)(e/sqrt(log(n/G)) + 2 sqrt(log(n/G)) + (log(log(n/G))/2 + log(2(K^2 + K + 1)/((K + 1)sqrt(pi))))/sqrt(log(n/G))))},
+#'    which approximates the asymptotic threshold in settings where \code{p} is large; it is expected to give a good
+#'    approximation to the quantiles of the maximum of the MOSUM statistic only when \code{n}, \code{G} and \code{p} are large}
+#'    \item{\code{"FD-EX"}}{Fixed-Dimension Exact threshold, obtained from extreme-value asymptotics with fixed \code{p};
+#'    it asymptotically controls the family-wise error rate at level \code{alpha} and coincides with
+#'    \link[mosum]{mosum.criticalValue} for \code{p = 1}. However, it does not increase with \code{p}
+#'    (and can even become negative), so that it does not control false positives in finite samples of multivariate data}
 #'    \item{\code{"custom"}}{a user-defined numerical value parsed with \code{threshold.custom}}
 #' }
 #' @param alpha a numeric value for the significance level with
@@ -61,7 +73,7 @@
 #'    \item{criterion, eta, epsilon}{input parameters}
 #'    \item{cpts}{a vector containing the estimated change point locations}
 #'    \item{cpts.info}{data frame containing information about change point estimators including detection bandwidths,
-#'    approximate p-values for the corresponding MOSUM statistics (derived from the threshold \code{"leadbetter_TE"}) and (scaled) size of jumps}
+#'    approximate p-values for the corresponding MOSUM statistics (derived from the LHD-AP threshold) and (scaled) size of jumps}
 #' @details The MOSUM statistic at time \code{k} is the Mahalanobis norm of the (scaled) difference between the
 #' sample means of the \code{G} observations before and the \code{G.right} observations after \code{k},
 #' standardised by the estimated (local) covariance matrix.
@@ -89,7 +101,7 @@
 mosum.mv <- function(x, G, G.right = G,
                      var.est.method = c('mosum.diagonal', 'mosum.full', 'custom'),
                      var.custom = NULL, boundary.extension = TRUE,
-                     threshold = c('leadbetter_TE', 'leadbetter_full', 'steinebach', 'custom'),
+                     threshold = c('LHD-AP', 'HD-AP', 'FD-EX', 'custom'),
                      alpha = .05, threshold.custom = NULL,
                      criterion = c('eta', 'epsilon'), eta = 0.4, epsilon = 0.2) {
 
@@ -118,7 +130,7 @@ mosum.mv <- function(x, G, G.right = G,
 mosum.mv.help <- function(xt, G, G.right = G,
                           var.est.method = 'mosum.diagonal',
                           var.custom = NULL, boundary.extension = TRUE,
-                          threshold = 'leadbetter_TE', alpha = .05,
+                          threshold = 'LHD-AP', alpha = .05,
                           threshold.custom = NULL,
                           criterion = 'eta', eta = 0.4, epsilon = 0.2) {
 
@@ -142,9 +154,9 @@ mosum.mv.help <- function(xt, G, G.right = G,
   }
 
   threshold_val <- switch(threshold,
-    'leadbetter_TE' = mosum.mv.threshold(n, G.left, G.right, p, alpha)$taylor,
-    'leadbetter_full' = mosum.mv.threshold(n, G.left, G.right, p, alpha)$full,
-    'steinebach' = mosum.mv.criticalValue(n, G.left, G.right, p, alpha),
+    'LHD-AP' = mosum.mv.threshold(n, G.left, G.right, p, alpha)$taylor,
+    'HD-AP' = mosum.mv.threshold(n, G.left, G.right, p, alpha)$full,
+    'FD-EX' = mosum.mv.criticalValue(n, G.left, G.right, p, alpha),
     'custom' = {
       if (is.null(threshold.custom)) stop('Supply the custom threshold value')
       threshold.custom
@@ -400,11 +412,9 @@ mv.chol <- function(Sigma) {
   R
 }
 
-#' Help function: thresholds for the multivariate MOSUM procedure
+#' Help function: HD-AP and LHD-AP thresholds for the multivariate MOSUM procedure
 #'
-#' Threshold derived from the asymptotic distribution of the
-#' multivariate MOSUM statistic, and its Taylor expansion.
-#' @return a list with entries \code{full} and \code{taylor}
+#' @return a list with entries \code{full} (HD-AP threshold) and \code{taylor} (LHD-AP threshold)
 #' @noRd
 mosum.mv.threshold <- function(n, G.left, G.right, p, alpha) {
   if (alpha <= 0 || alpha >= 1) stop('alpha must lie in (0, 1)')
@@ -421,7 +431,7 @@ mosum.mv.threshold <- function(n, G.left, G.right, p, alpha) {
 
 #' Help function: approximate p-value for the multivariate MOSUM statistic
 #'
-#' Obtained by inverting the threshold \code{"leadbetter_TE"} with respect to the significance level.
+#' Obtained by inverting the LHD-AP threshold with respect to the significance level.
 #' @noRd
 mosum.mv.pValue <- function(z, n, G.left, G.right, p) {
   G.min <- min(G.left, G.right)
@@ -438,7 +448,7 @@ mosum.mv.asymptoticB <- function(x, p, K) {
   2 * log(x) + (p / 2) * log(log(x)) + log((K^2 + K + 1) / (K + 1)) - log(gamma(p / 2))
 }
 
-#' Help function: multivariate extension of the MOSUM asymptotic critical value
+#' Help function: FD-EX threshold, the multivariate extension of the MOSUM asymptotic critical value
 #'
 #' Coincides with \link[mosum]{mosum.criticalValue} for \code{p = 1}.
 #' @noRd

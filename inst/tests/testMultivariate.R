@@ -23,12 +23,12 @@ test_that('mosum.mv with p = 1 and custom variance coincides with mosum', {
   }
 })
 
-test_that('steinebach threshold coincides with mosum.criticalValue for p = 1', {
+test_that('FD-EX threshold coincides with mosum.criticalValue for p = 1', {
   expect_equal(mosum:::mosum.mv.criticalValue(500, 20, 30, 1, .1),
                mosum.criticalValue(500, 20, 30, .1))
 })
 
-test_that('approximate p-value inverts the leadbetter_TE threshold', {
+test_that('approximate p-value inverts the LHD-AP threshold', {
   for (p in c(1, 3, 10)) {
     thr <- mosum:::mosum.mv.threshold(1000, 40, 60, p, 0.05)$taylor
     expect_equal(mosum:::mosum.mv.pValue(thr, 1000, 40, 60, p), 0.05)
@@ -87,7 +87,7 @@ test_that('change points are detected', {
   for (i in 1:5) {
     x <- gen_mv(800, 5, 10 + i, jump = 2)
     for (vm in c('mosum.diagonal', 'mosum.full')) {
-      for (thr in c('leadbetter_TE', 'leadbetter_full', 'steinebach')) {
+      for (thr in c('LHD-AP', 'HD-AP', 'FD-EX')) {
         m <- mosum.mv(x, G = 60, var.est.method = vm, threshold = thr)
         expect_true(all(sapply(c(200, 400, 600), function(k) any(abs(m$cpts - k) <= 10))))
       }
@@ -137,6 +137,35 @@ test_that('manual thinning of conflicting candidates', {
   # no thinning required with the default limit
   expect_silent(lp <- mosum:::local.prune.mv(t(x), all.cpts, 'jump', TRUE, 1.01, 'switch', NULL))
   expect_true(all(lp$est.cpts %in% cpts))
+})
+
+test_that('thresholds agree with the formulae in the reference', {
+  n <- 750; G <- 30; alpha <- 0.05; e <- -log(-log(1 - alpha)); L <- log(n / G)
+  for (p in c(1, 3, 8)) {
+    lhd <- sqrt(p) + sqrt(L) + (log(L) / 2 + log(3 / sqrt(pi)) + e) / (2 * sqrt(L))
+    hd <- sqrt(p + sqrt(p) * (e / sqrt(L) + 2 * sqrt(L) + (log(L) / 2 + log(3 / sqrt(pi))) / sqrt(L)))
+    fd <- (2 * log(n / G) + p / 2 * log(log(n / G)) - log(2 / 3 * gamma(p / 2)) + log(2) + e) / sqrt(2 * log(n / G))
+    x <- matrix(rnorm(n * p), n, p)
+    expect_equal(mosum.mv(x, G = G, threshold = 'LHD-AP', alpha = alpha)$threshold.value, lhd)
+    expect_equal(mosum.mv(x, G = G, threshold = 'HD-AP', alpha = alpha)$threshold.value, hd)
+    expect_equal(mosum.mv(x, G = G, threshold = 'FD-EX', alpha = alpha)$threshold.value, fd)
+  }
+  # values reported in Section 3.2.1 of the reference
+  expect_equal(mosum:::mosum.mv.threshold(750, 30, 30, 3, 0.05)$taylor, 4.663, tolerance = 1e-3)
+  expect_equal(mosum:::mosum.mv.threshold(750, 30, 30, 3, 0.1)$taylor, 4.463, tolerance = 1e-3)
+  # FD-EX can become negative, see Section 3.1 of the reference
+  expect_equal(mosum:::mosum.mv.criticalValue(300, 50, 50, 25, 0.1), -2.38, tolerance = 1e-2)
+})
+
+test_that('default weight matrix and standardization follow the recommendations', {
+  for (p in c(1, 3, 4)) {
+    x <- gen_mv(400, p, 20 + p)
+    mlp <- multiscale.localPrune.mv(x)
+    expect_equal(mlp$var.est.method, if (p == 1) 'mosum.diagonal' else if (p <= 3) c('mosum.diagonal', 'mosum.full') else 'mosum.diagonal')
+    expect_equal(mlp$cov.method, 'Ledoit-Wolf')
+    expect_equal(mlp$G[1], 10)
+  }
+  expect_equal(multiscale.localPrune.mv(gen_mv(600, 12, 30))$G[1], 12)
 })
 
 test_that('bandwidths.default respects the dimension', {
