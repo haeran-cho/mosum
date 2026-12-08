@@ -7,11 +7,11 @@ test_that("Width of bootstrap intervals is consistent", {
     alpha <- runif(1, 0, 1)
     # eta <- runif(1, 0, 1)
     # epsilon <- runif(1, 0, 1)
-    ts <- list(testData(model="blocks"),
-               testData(model="fms"),
-               testData(model="mix"),
-               testData(model="stairs10"),
-               testData(model="teeth10"))
+    ts <- list(testData(model="blocks")$x,
+               testData(model="fms")$x,
+               testData(model="mix")$x,
+               testData(model="stairs10")$x,
+               testData(model="teeth10")$x)
     for (x in ts) {
       n <- length(x)
       G_left <- max(floor(runif(1, 20, 40)), ceiling(runif(1, 0.05*n, 0.1*n)))
