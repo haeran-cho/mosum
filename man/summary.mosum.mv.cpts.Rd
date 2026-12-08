@@ -16,7 +16,7 @@ Summary method for objects of class \code{mosum.mv.cpts}
 }
 \details{
 Provide information about each estimated change point,
-including the bandwidths used for its estimation, associated approximate p-value and (scaled) jump size.
+including the bandwidths used for its estimation, associated proxy p-value (derived from the LHD-AP threshold) and (scaled) jump size.
 }
 \examples{
 set.seed(123)

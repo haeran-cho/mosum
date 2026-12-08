@@ -73,7 +73,7 @@
 #'    \item{criterion, eta, epsilon}{input parameters}
 #'    \item{cpts}{a vector containing the estimated change point locations}
 #'    \item{cpts.info}{data frame containing information about change point estimators including detection bandwidths,
-#'    approximate p-values for the corresponding MOSUM statistics (derived from the LHD-AP threshold) and (scaled) size of jumps}
+#'    proxy p-values for the corresponding MOSUM statistics (derived from the LHD-AP threshold, whichever threshold is used) and (scaled) size of jumps}
 #' @details The MOSUM statistic at time \code{k} is the Mahalanobis norm of the (scaled) difference between the
 #' sample means of the \code{G} observations before and the \code{G.right} observations after \code{k},
 #' standardised by the estimated (local) covariance matrix.
@@ -217,7 +217,7 @@ mosum.mv.help <- function(xt, G, G.right = G,
   est.cpts.info <- data.frame(cpts = changePoints,
                               G.left = rep(G.left, length(changePoints)),
                               G.right = rep(G.right, length(changePoints)),
-                              p.value = mosum.mv.pValue(m$stat[changePoints], n, G.left, G.right, p),
+                              p.value = mosum.mv.proxy.pValue(m$stat[changePoints], n, G.left, G.right, p),
                               jump = sqrt((G.left+G.right)/G.left/G.right)*m$stat[changePoints])
 
   structure(
@@ -429,11 +429,14 @@ mosum.mv.threshold <- function(n, G.left, G.right, p, alpha) {
   list(full = sqrt(p + sqrt(p) * x), taylor = sqrt(p) + x / 2)
 }
 
-#' Help function: approximate p-value for the multivariate MOSUM statistic
+#' Help function: proxy p-value for the multivariate MOSUM statistic
 #'
-#' Obtained by inverting the LHD-AP threshold with respect to the significance level.
+#' Obtained by inverting the LHD-AP threshold with respect to the significance level;
+#' it is used for all choices of threshold (including HD-AP, FD-EX and custom thresholds)
+#' as a proxy for the significance of a change point estimator, e.g. for sorting candidates
+#' by \code{rule = "pval"} in \link[mosum]{multiscale.localPrune.mv}.
 #' @noRd
-mosum.mv.pValue <- function(z, n, G.left, G.right, p) {
+mosum.mv.proxy.pValue <- function(z, n, G.left, G.right, p) {
   G.min <- min(G.left, G.right)
   D <- G.min / max(G.left, G.right)
   C <- 2 * ((D^2 + D + 1) / (D + 1))
@@ -548,7 +551,7 @@ plot.mosum.mv.cpts <- function(x, display = c('data', 'mosum'), cpts.col = 'red'
 #' @param object a \code{mosum.mv.cpts} object
 #' @param ... not in use
 #' @details Provide information about each estimated change point,
-#' including the bandwidths used for its estimation, associated approximate p-value and (scaled) jump size.
+#' including the bandwidths used for its estimation, associated proxy p-value (derived from the LHD-AP threshold) and (scaled) jump size.
 #' @examples
 #' set.seed(123)
 #' x <- matrix(rnorm(1200), 400, 3)

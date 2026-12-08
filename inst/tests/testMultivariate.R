@@ -31,7 +31,7 @@ test_that('FD-EX threshold coincides with mosum.criticalValue for p = 1', {
 test_that('approximate p-value inverts the LHD-AP threshold', {
   for (p in c(1, 3, 10)) {
     thr <- mosum:::mosum.mv.threshold(1000, 40, 60, p, 0.05)$taylor
-    expect_equal(mosum:::mosum.mv.pValue(thr, 1000, 40, 60, p), 0.05)
+    expect_equal(mosum:::mosum.mv.proxy.pValue(thr, 1000, 40, 60, p), 0.05)
   }
 })
 

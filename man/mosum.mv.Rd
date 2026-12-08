@@ -104,7 +104,7 @@ S3 object of class \code{mosum.mv.cpts}, which contains the following fields:
    \item{criterion, eta, epsilon}{input parameters}
    \item{cpts}{a vector containing the estimated change point locations}
    \item{cpts.info}{data frame containing information about change point estimators including detection bandwidths,
-   approximate p-values for the corresponding MOSUM statistics (derived from the LHD-AP threshold) and (scaled) size of jumps}
+   proxy p-values for the corresponding MOSUM statistics (derived from the LHD-AP threshold, whichever threshold is used) and (scaled) size of jumps}
 }
 \description{
 Computes the multivariate MOSUM detector, detects (multiple) change points

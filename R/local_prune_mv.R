@@ -50,7 +50,7 @@
 #' Possible values are:
 #' \itemize{
 #' \item{\code{"jump"}}{largest (rescaled) jump size; ties are broken by the shortest detection interval}
-#' \item{\code{"pval"}}{smallest (approximate) p-value}
+#' \item{\code{"pval"}}{smallest proxy p-value (derived from the LHD-AP threshold, whichever threshold is used)}
 #' }
 #' @param penalty string specifying the type of penalty term to be used in Schwarz criterion; possible values are:
 #' \itemize{
@@ -161,7 +161,7 @@ multiscale.localPrune.mv <- function(x, G = NULL, max.unbalance = 4,
         G2a <- m$G.right
         all.cpts0 <- rbind(all.cpts0,
                            cbind(m$cpts, G1a, G2a, G1a + G2a,
-                                 mosum.mv.pValue(m$stat[m$cpts], n, G1a, G2a, p),
+                                 mosum.mv.proxy.pValue(m$stat[m$cpts], n, G1a, G2a, p),
                                  m$stat[m$cpts] * sqrt(G1a + G2a) / sqrt(G1a * G2a)))
       }
     }
@@ -432,7 +432,7 @@ plot.multiscale.mv.cpts <- function(x, cpts.col = 'red', xlab = 'Time', ...) {
 #' @param object a \code{multiscale.mv.cpts} object
 #' @param ... not in use
 #' @details Provide information about each estimated change point,
-#' including the bandwidths used for its detection, associated approximate p-value and (scaled) jump size.
+#' including the bandwidths used for its detection, associated proxy p-value (derived from the LHD-AP threshold) and (scaled) jump size.
 #' @examples
 #' set.seed(123)
 #' x <- matrix(rnorm(1500), 500, 3)

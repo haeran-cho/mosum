@@ -86,7 +86,7 @@ For univariate data (\code{p = 1}), the standardisation does not affect the outc
 Possible values are:
 \itemize{
 \item{\code{"jump"}}{largest (rescaled) jump size; ties are broken by the shortest detection interval}
-\item{\code{"pval"}}{smallest (approximate) p-value}
+\item{\code{"pval"}}{smallest proxy p-value (derived from the LHD-AP threshold, whichever threshold is used)}
 }}
 
 \item{penalty}{string specifying the type of penalty term to be used in Schwarz criterion; possible values are:
