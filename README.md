@@ -18,3 +18,7 @@ To install the latest version from GitHub:
 
 ```
 devtools::install_github("https://github.com/haeran-cho/mosum")
+
+## Acknowledgement
+
+Claude (Anthropic) has been used to merge the existing code for univariate data segmentation in this package with the code for multivariate data segmentation, i.e. the implementation of the procedures of Cho, Kirch and Stoffregen (2026).
