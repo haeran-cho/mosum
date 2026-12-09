@@ -1,7 +1,7 @@
 Package: mosum
 Title: Moving Sum Based Procedures for Changes in the Mean
 Version: 1.3.0
-Date: 2026-12-08
+Date: 2026-12-09
 Authors@R: c(
   person("Alexander", "Meier", email = "meier.alexander@posteo.de", role="aut"),
   person("Haeran", "Cho", email = "haeran.cho@bristol.ac.uk", role=c("aut", "cre")),
