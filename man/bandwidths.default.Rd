@@ -25,9 +25,10 @@ an integer vector of bandwidths
 Create bandwidths according to a default function of the sample size
 }
 \details{
-Returns an integer vector of bandwidths (G_1,...,G_m), 
-with G_0 = G_1 = max(\code{p}, \code{G.min}, 2/3*\code{d.min}), G_{j+1} = G_{j-1} + G_j (for j = 1, ..., m-1)
-and m satisfying G_m <= \code{G.max} while G_{m+1} > \code{G.max}.
+Returns an integer vector of bandwidths \eqn{(G_1, \ldots, G_m)},
+with \eqn{G_0 = G_1 = \max(p, G_{min}, 2 d_{min} / 3)}{G_0 = G_1 = max(p, G.min, 2/3*d.min)}
+and \eqn{G_{j+1} = G_{j-1} + G_j}{G_(j+1) = G_(j-1) + G_j} for \eqn{j = 1, \ldots, m-1},
+where \eqn{m} satisfies \eqn{G_m \le G_{max}}{G_m <= G.max} while \eqn{G_{m+1} > G_{max}}{G_(m+1) > G.max}.
 }
 \examples{
 bandwidths.default(1000, 10, 10, 200)

@@ -9,7 +9,7 @@
 #' @param G.right iff \code{!is.na(G.right)}, the asymmetric bandwidth (G,G.right) will be used
 #' @param var.est.method how the variance is estimated;
 #' possible values are
-#' \itemize{
+#' \describe{
 #'    \item{\code{'custom'}}{a vector of \code{length(x)} is to be parsed by the user; use \code{var.custom} in this case to to so}
 #'    \item{\code{'mosum'}}{both-sided MOSUM variance estimator}
 #'    \item{\code{'mosum.min'}}{minimum of the sample variance estimates from the left and right summation windows}
@@ -154,7 +154,7 @@ mosum.stat <- function(x, G, G.right = NA, var.est.method = 'mosum',
 #'
 #' Plotting method for objects of class 'mosum.stat'.
 #' @method plot mosum.stat
-#' @param m a \code{mosum.stat} object
+#' @param x a \code{mosum.stat} object
 #' @param alpha a numeric value for the significance level with
 #' \code{0 <= alpha <= 1}
 #' @param critical.value.col a specification for the color of the
@@ -164,18 +164,19 @@ mosum.stat <- function(x, G, G.right = NA, var.est.method = 'mosum',
 #' @importFrom stats plot.ts time
 #' @importFrom methods is
 #' @keywords internal
-plot.mosum.stat <- function(m, alpha = 0.05, critical.value.col = 'blue', 
+#' @export
+plot.mosum.stat <- function(x, alpha = 0.05, critical.value.col = 'blue', 
                        xlab = 'Time', ...) {
-  if (is(m$x, 'ts')) {
-    x_plot <- as.numeric(time(m$x))
+  if (is(x$x, 'ts')) {
+    x_plot <- as.numeric(time(x$x))
   } else {
-    x_plot <- seq_len(length(m$x))
+    x_plot <- seq_len(length(x$x))
   }
-  plot(x=x_plot, y=m$stat, type='l', xlab=xlab, ...)
-  G.left <- m$G.left
-  G.right <- m$G.right
+  plot(x=x_plot, y=x$stat, type='l', xlab=xlab, ...)
+  G.left <- x$G.left
+  G.right <- x$G.right
 
-  abline(h=mosum.criticalValue(n=length(m$x), G.left=G.left,
+  abline(h=mosum.criticalValue(n=length(x$x), G.left=G.left,
                                G.right=G.right, alpha=alpha),
          col=critical.value.col, ...)
 }

@@ -35,7 +35,7 @@ if \code{max(G, G.right)/min(G, G.right) > 4}, a warning message is generated}
 
 \item{var.est.method}{how the variance is estimated;
 possible values are
-\itemize{
+\describe{
    \item{\code{"mosum"}}{both-sided MOSUM variance estimator}
    \item{\code{"mosum.min"}}{minimum of the sample variance estimates from the left and right summation windows}
    \item{\code{"mosum.max"}}{maximum of the sample variance estimates from the left and right summation windows}
@@ -60,7 +60,7 @@ use iff \code{threshold = "custom"}}
 
 \item{criterion}{string indicating how to determine whether each point \code{k} at which MOSUM statistic 
 exceeds the threshold is a change point; possible values are
-\itemize{
+\describe{
    \item{\code{"eta"}}{there is no larger exceeding in an \code{eta*G} environment of \code{k}}
    \item{\code{"epsilon"}}{\code{k} is the maximum of its local exceeding environment, which has at least size \code{epsilon*G}}
 }}

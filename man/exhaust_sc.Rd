@@ -20,7 +20,7 @@ Input min_cost: Minimal RSS with all the candidates
 Output sc: (Mx2) matrix (M=2^m with m=|cand|) containing RSS/cost and SC
         terms for all combinations within cand. Combinations are indexed
         by their implicit integer representation, i.e. sc[0,] corresponds
-        to the empty set, sc[3,] to {k_1,k_2} [0..011], etc.
+        to the empty set, sc[3,] to (k_1, k_2) [0..011], etc.
         Note: Row May be Inf, if combination was not visited in algorithm.
 Output est_cpts: Integer Vector of estimated changepoints
 Output final: Bool Vector indicating if combinations are final states

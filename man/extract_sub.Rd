@@ -3,18 +3,18 @@
 \name{extract_sub}
 \alias{extract_sub}
 \title{Helping function for algorithm 2: Pre-compute the partial sums
-S_i = sum{j=k_i+1}^{k_{i+1}}x_i and the partial sums of squared
-T_i = sum{j=k_i+1}^{k_{i+1}}x_i^2
-between the (sorted) candidates k_i and k_{i+1} in cand.
-Output: data frame with 4 columns k_i | k_{i+1} | S_i | T_i}
+\eqn{S_i = \sum_{j=k_i+1}^{k_{i+1}} x_j} and the partial sums of squared
+\eqn{T_i = \sum_{j=k_i+1}^{k_{i+1}} x_j^2}
+between the (sorted) candidates \eqn{k_i} and \eqn{k_{i+1}} in cand.
+Output: data frame with 4 columns \eqn{k_i}, \eqn{k_{i+1}}, \eqn{S_i}, \eqn{T_i}}
 \usage{
 extract_sub(cand, x)
 }
 \description{
 Helping function for algorithm 2: Pre-compute the partial sums
-S_i = sum{j=k_i+1}^{k_{i+1}}x_i and the partial sums of squared
-T_i = sum{j=k_i+1}^{k_{i+1}}x_i^2
-between the (sorted) candidates k_i and k_{i+1} in cand.
-Output: data frame with 4 columns k_i | k_{i+1} | S_i | T_i
+\eqn{S_i = \sum_{j=k_i+1}^{k_{i+1}} x_j} and the partial sums of squared
+\eqn{T_i = \sum_{j=k_i+1}^{k_{i+1}} x_j^2}
+between the (sorted) candidates \eqn{k_i} and \eqn{k_{i+1}} in cand.
+Output: data frame with 4 columns \eqn{k_i}, \eqn{k_{i+1}}, \eqn{S_i}, \eqn{T_i}
 }
 \keyword{internal}

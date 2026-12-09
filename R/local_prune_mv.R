@@ -35,7 +35,7 @@
 #' in each local environment. The covariance matrix is estimated from the data in the local environment
 #' after centering each segment (as given by the change point candidates), and the data are multiplied
 #' by its inverse square root. Possible values are
-#' \itemize{
+#' \describe{
 #'    \item{\code{"shrinkage"}}{(default) linear shrinkage estimator of Ledoit and Wolf (2004), which shrinks
 #'    the sample covariance matrix towards its diagonal with a data-driven weight;
 #'    recommended in Section 4 of the reference as a numerically stable choice across dimensions}
@@ -48,12 +48,12 @@
 #' @param standard.custom a symmetric, positive definite \code{p x p} matrix; use iff \code{standard.est.method = "custom"}
 #' @param rule string for the choice of sorting criterion for change point candidates in merging step.
 #' Possible values are:
-#' \itemize{
+#' \describe{
 #' \item{\code{"jump"}}{largest (rescaled) jump size; ties are broken by the shortest detection interval}
 #' \item{\code{"pval"}}{smallest proxy p-value (derived from the LHD-AP threshold, whichever threshold is used)}
 #' }
 #' @param penalty string specifying the type of penalty term to be used in Schwarz criterion; possible values are:
-#' \itemize{
+#' \describe{
 #' \item{\code{"log"}}{use \code{penalty = log(n)^pen.exp}}
 #' \item{\code{"polynomial"}}{use \code{penalty = n^pen.exp}}
 #' }

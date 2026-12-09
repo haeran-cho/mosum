@@ -10,7 +10,7 @@
 #' if \code{max(G, G.right)/min(G, G.right) > 4}, a warning message is generated
 #' @param var.est.method how the variance is estimated;
 #' possible values are
-#' \itemize{
+#' \describe{
 #'    \item{\code{"mosum"}}{both-sided MOSUM variance estimator}
 #'    \item{\code{"mosum.min"}}{minimum of the sample variance estimates from the left and right summation windows}
 #'    \item{\code{"mosum.max"}}{maximum of the sample variance estimates from the left and right summation windows}
@@ -29,7 +29,7 @@
 #' use iff \code{threshold = "custom"}
 #' @param criterion string indicating how to determine whether each point \code{k} at which MOSUM statistic 
 #' exceeds the threshold is a change point; possible values are
-#' \itemize{
+#' \describe{
 #'    \item{\code{"eta"}}{there is no larger exceeding in an \code{eta*G} environment of \code{k}}
 #'    \item{\code{"epsilon"}}{\code{k} is the maximum of its local exceeding environment, which has at least size \code{epsilon*G}}
 #' }
@@ -210,7 +210,7 @@ mosum <- function(x, G, G.right = G,
 #' @method plot mosum.cpts
 #' @param x a \code{mosum.cpts} object
 #' @param display which to be plotted against the change point estimators; possible values are
-#' \itemize{
+#' \describe{
 #'    \item{\code{"data"}}{input time series is plotted along with the estimated piecewise constant signal}
 #'    \item{\code{"mosum"}}{scaled MOSUM detector values are plotted}
 #' }

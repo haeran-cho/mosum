@@ -19,7 +19,7 @@
 \item{x}{a \code{multiscale.cpts} object}
 
 \item{display}{which to be plotted against the estimated change point locations; possible values are
-\itemize{
+\describe{
    \item{\code{"data"}}{input time series is plotted along with the estimated piecewise constant signal}
    \item{\code{"significance"}}{one minus the p-values associated with the detection of change point estimators
    are represented as the height of vertical lines indicating their locations}
@@ -27,7 +27,7 @@
 
 \item{shaded}{string indicating which to display as shaded areas surrounding the estimated change point locations.
 Poissble values are 
-\itemize{
+\describe{
    \item{\code{"bandwidth"}}{respective detection intervals are plotted} 
    \item{\code{"CI"}}{bootstrap confidence intervals are plotted}
    \item{\code{"none"}}{none is plotted}

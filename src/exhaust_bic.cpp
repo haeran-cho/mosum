@@ -17,10 +17,10 @@ unsigned get_comb_ind(const std::vector<bool> &active) {
 }
 
 //' Helping function for algorithm 2: Pre-compute the partial sums
-//' S_i = sum{j=k_i+1}^{k_{i+1}}x_i and the partial sums of squared
-//' T_i = sum{j=k_i+1}^{k_{i+1}}x_i^2
-//' between the (sorted) candidates k_i and k_{i+1} in cand.
-//' Output: data frame with 4 columns k_i | k_{i+1} | S_i | T_i
+//' \eqn{S_i = \sum_{j=k_i+1}^{k_{i+1}} x_j} and the partial sums of squared
+//' \eqn{T_i = \sum_{j=k_i+1}^{k_{i+1}} x_j^2}
+//' between the (sorted) candidates \eqn{k_i} and \eqn{k_{i+1}} in cand.
+//' Output: data frame with 4 columns \eqn{k_i}, \eqn{k_{i+1}}, \eqn{S_i}, \eqn{T_i}
 //' @keywords internal
 // [[Rcpp::export]]
 NumericMatrix extract_sub(const IntegerVector &cand, const NumericVector &x) {
@@ -58,7 +58,7 @@ unsigned start_bit_permutations(unsigned l) {
 
 //' Next value to iterate (in lexicographical order) over all bit 
 //' permutaions having l bits set to 1.
-//' Example sequence (2 bits): {0011, 0101, 0110, 1001, 1010, 1100}.
+//' Example sequence (2 bits): 0011, 0101, 0110, 1001, 1010, 1100.
 //' Source: https://stackoverflow.com/questions/1851134/generate-all-binary-strings-of-length-n-with-k-bits-set
 //' @keywords internal
 // [[Rcpp::export]]
@@ -170,7 +170,7 @@ int setBitNumber(int n)
 //' Output sc: (Mx2) matrix (M=2^m with m=|cand|) containing RSS/cost and SC
 //'         terms for all combinations within cand. Combinations are indexed
 //'         by their implicit integer representation, i.e. sc[0,] corresponds
-//'         to the empty set, sc[3,] to {k_1,k_2} [0..011], etc.
+//'         to the empty set, sc[3,] to (k_1, k_2) [0..011], etc.
 //'         Note: Row May be Inf, if combination was not visited in algorithm.
 //' Output est_cpts: Integer Vector of estimated changepoints
 //' Output final: Bool Vector indicating if combinations are final states

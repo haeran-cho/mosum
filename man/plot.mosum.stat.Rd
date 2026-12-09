@@ -4,10 +4,10 @@
 \alias{plot.mosum.stat}
 \title{Plotting MOSUM statistics}
 \usage{
-\method{plot}{mosum.stat}(m, alpha = 0.05, critical.value.col = "blue", xlab = "Time", ...)
+\method{plot}{mosum.stat}(x, alpha = 0.05, critical.value.col = "blue", xlab = "Time", ...)
 }
 \arguments{
-\item{m}{a \code{mosum.stat} object}
+\item{x}{a \code{mosum.stat} object}
 
 \item{alpha}{a numeric value for the significance level with
 \code{0 <= alpha <= 1}}

@@ -37,7 +37,7 @@ then \code{set.seed(seed)} is called beforehand)}
 }
 \value{
 a list containing the following entries:
-\itemize{
+\describe{
 \item{x}{ a numeric vector containing a realisation of the piecewise time series model, 
 given as signal + noise}
 \item{mu}{ mean vector of piecewise stationary time series model }

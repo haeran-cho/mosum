@@ -17,7 +17,7 @@
 \item{x}{a \code{mosum.cpts} object}
 
 \item{display}{which to be plotted against the change point estimators; possible values are
-\itemize{
+\describe{
    \item{\code{"data"}}{input time series is plotted along with the estimated piecewise constant signal}
    \item{\code{"mosum"}}{scaled MOSUM detector values are plotted}
 }}

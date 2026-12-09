@@ -23,7 +23,7 @@
 #' @param NAcol coloring parameter
 #' @param ... further arguments to be passed to function call of \link[plot3D]{persp3D}
 #' @return see \link[plot3D]{persp3D}
-#' @details The visualisation is based on \link[plot3D]{persp3D}.
+#' @details The visualisation is based on \link[plot3D]{persp3D} and requires the package \code{plot3D} to be installed.
 #' MOSUM statistics computed with different bandwidths are rescaled
 #' for making them visually comparable.
 #' Rescaling is done either by dividing by their respective critical value at the significance level \code{alpha}
@@ -40,7 +40,6 @@
 #' x <- testData(model = "blocks", seed = 1234)$x
 #' persp3D.multiscaleMosum(x, mosum.args = list(boundary.extension = FALSE))
 #' }
-#' @importFrom plot3D persp3D
 #' @importFrom RColorBrewer brewer.pal brewer.pal.info
 #' @importFrom methods is
 #' @export
@@ -52,6 +51,9 @@ persp3D.multiscaleMosum <- function(x, mosum.args = list(),
                                     ylab = 'time', zlab = 'MOSUM', ticktype = 'detailed', 
                                     NAcol = '#800000FF', ...) {
   
+  if (!requireNamespace('plot3D', quietly = TRUE)) {
+    stop('Package \'plot3D\' is needed for this function; install it with install.packages(\'plot3D\')')
+  }
   threshold <- match.arg(threshold)
   
   stopifnot(is.null(mosum.args$G))
@@ -86,7 +88,7 @@ persp3D.multiscaleMosum <- function(x, mosum.args = list(),
   zz <- t(sapply(m, function(z) z$stat / z$threshold.value))
   xx <- grid$grid[,1]
   yy <- seq_len(length(x)) 
-  persp3D(x=xx, y=yy, z=zz, expand=expand, 
+  plot3D::persp3D(x=xx, y=yy, z=zz, expand=expand, 
           theta=theta, phi=phi, xlab=xlab, ylab=ylab, 
           zlab=zlab, ticktype=ticktype, 
           clim=clim, NAcol=NAcol, col=mycols, ...)

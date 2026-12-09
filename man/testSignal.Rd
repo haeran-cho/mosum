@@ -25,7 +25,7 @@ using \code{lengths}, \code{means} and \code{sds}), and
 }
 \value{
 a list containing the following entries:
-\itemize{
+\describe{
   \item{mu_t}{ mean vector of piecewise stationary model time series}
   \item{sigma_t}{ deviation scaling vector of piecewise stationary model time series}
 }
