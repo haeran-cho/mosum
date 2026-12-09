@@ -2,11 +2,11 @@ N_TEST <- 20
 
 test_that("Custom threshold is consistent with asymptotic critical value", {
   for (i in 1:N_TEST) {
-    ts <- list(testData(model="blocks"),
-               testData(model="fms"),
-               testData(model="mix"),
-               testData(model="stairs10"),
-               testData(model="teeth10"))
+    ts <- list(testData(model="blocks")$x,
+               testData(model="fms")$x,
+               testData(model="mix")$x,
+               testData(model="stairs10")$x,
+               testData(model="teeth10")$x)
     for (x in ts) {
       n <- length(x)
       alpha <- runif(1, 0, 1)

@@ -70,6 +70,7 @@ multiscale.localPrune <- function(x, G = bandwidths.default(length(x)), max.unba
                             criterion = c('eta', 'epsilon'), eta = 0.4, epsilon = 0.2,
                             rule = c('pval', 'jump'), penalty = c('log', 'polynomial'), pen.exp = 1.01,
                             do.confint = FALSE, level = 0.05, N_reps = 1000, ...) {
+  if (NCOL(x) > 1) stop('Expecting univariate data; for multivariate data, use multiscale.localPrune.mv()')
   
   n <- length(x)
   

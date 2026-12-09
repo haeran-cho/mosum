@@ -4,7 +4,7 @@
 \alias{bandwidths.default}
 \title{Default choice for the set of multiple bandwidths}
 \usage{
-bandwidths.default(n, d.min = 10, G.min = 10, G.max = min(n/2, n^(2/3)))
+bandwidths.default(n, d.min = 10, G.min = 10, G.max = min(n/2, n^(2/3)), p = 1)
 }
 \arguments{
 \item{n}{integer representing the sample size}
@@ -14,6 +14,9 @@ bandwidths.default(n, d.min = 10, G.min = 10, G.max = min(n/2, n^(2/3)))
 \item{G.min}{integer for the minimal allowed bandwidth}
 
 \item{G.max}{integer for the maximal allowed bandwidth}
+
+\item{p}{integer for the dimension of the data; the minimal bandwidth is not
+chosen smaller than \code{p} (relevant for \link[mosum]{multiscale.localPrune.mv})}
 }
 \value{
 an integer vector of bandwidths
@@ -23,7 +26,7 @@ Create bandwidths according to a default function of the sample size
 }
 \details{
 Returns an integer vector of bandwidths (G_1,...,G_m), 
-with G_0 = G_1 = max(\code{G.min}, 2/3*\code{d.min}), G_{j+1} = G_{j-1} + G_j (for j = 1, ..., m-1)
+with G_0 = G_1 = max(\code{p}, \code{G.min}, 2/3*\code{d.min}), G_{j+1} = G_{j-1} + G_j (for j = 1, ..., m-1)
 and m satisfying G_m <= \code{G.max} while G_{m+1} > \code{G.max}.
 }
 \examples{

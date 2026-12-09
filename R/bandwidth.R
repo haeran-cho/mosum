@@ -5,8 +5,10 @@
 #' @param d.min integer for the minimal mutual distance of change points that can be expected
 #' @param G.min integer for the minimal allowed bandwidth
 #' @param G.max integer for the maximal allowed bandwidth
+#' @param p integer for the dimension of the data; the minimal bandwidth is not
+#' chosen smaller than \code{p} (relevant for \link[mosum]{multiscale.localPrune.mv})
 #' @details Returns an integer vector of bandwidths (G_1,...,G_m), 
-#' with G_0 = G_1 = max(\code{G.min}, 2/3*\code{d.min}), G_{j+1} = G_{j-1} + G_j (for j = 1, ..., m-1)
+#' with G_0 = G_1 = max(\code{p}, \code{G.min}, 2/3*\code{d.min}), G_{j+1} = G_{j-1} + G_j (for j = 1, ..., m-1)
 #' and m satisfying G_m <= \code{G.max} while G_{m+1} > \code{G.max}.
 #' @return an integer vector of bandwidths
 #' @references A. Meier, C. Kirch and H. Cho (2021)
@@ -17,8 +19,8 @@
 #' @examples 
 #' bandwidths.default(1000, 10, 10, 200)
 #' @export
-bandwidths.default <- function(n, d.min = 10, G.min = 10, G.max = min(n/2, n^(2/3))) {
-  G_0 <- G_1 <- max(G.min, round(2/3*d.min))
+bandwidths.default <- function(n, d.min = 10, G.min = 10, G.max = min(n/2, n^(2/3)), p = 1) {
+  G_0 <- G_1 <- max(p, G.min, round(2/3*d.min))
   G <- c(G_0, G_1)
   j <- 3
   G_j <- G[j-2] + G[j-1]

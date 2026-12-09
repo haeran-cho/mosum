@@ -6,11 +6,11 @@ test_that("Single-bandwidth multiscale MOSUM without penalty equals MOSUM (symme
     alpha <- runif(1, 0, 1)
     eta <- runif(1, 0, 1)
     epsilon <- runif(1, 0, 1)
-    ts <- list(testData(model="blocks"),
-               testData(model="fms"),
-               testData(model="mix"),
-               testData(model="stairs10"),
-               testData(model="teeth10"))
+    ts <- list(testData(model="blocks")$x,
+               testData(model="fms")$x,
+               testData(model="mix")$x,
+               testData(model="stairs10")$x,
+               testData(model="teeth10")$x)
     for (x in ts) {
       G <- floor(runif(1, 5, 40))
       cpts.mosum.eta <- mosum(x, G, alpha=alpha, criterion="eta", eta=eta)$cpts
@@ -42,11 +42,11 @@ test_that("Single-bandwidth multiscale MOSUM without penalty equals MOSUM (symme
 #     alpha <- runif(1, 0, 1)
 #     eta <- runif(1, 0, 1)
 #     epsilon <- runif(1, 0, 1)
-#     ts <- list(testData(model="blocks"),
-#                testData(model="fms"),
-#                testData(model="mix"),
-#                testData(model="stairs10"),
-#                testData(model="teeth10"))
+#     ts <- list(testData(model="blocks")$x,
+#                testData(model="fms")$x,
+#                testData(model="mix")$x,
+#                testData(model="stairs10")$x,
+#                testData(model="teeth10")$x)
 #     for (x in ts) {
 #       G_left <- floor(runif(1, 5, 40))
 #       G_right <- floor(runif(1, 5, 40))
@@ -85,11 +85,11 @@ test_that("Multiscale merging with infinite penalty yields empty set", {
     alpha <- runif(1, 0, 1)
     eta <- runif(1, 0, 1)
     epsilon <- runif(1, 0, 1)
-    ts <- list(testData(model="blocks"),
-               testData(model="fms"),
-               testData(model="mix"),
-               testData(model="stairs10"),
-               testData(model="teeth10"))
+    ts <- list(testData(model="blocks")$x,
+               testData(model="fms")$x,
+               testData(model="mix")$x,
+               testData(model="stairs10")$x,
+               testData(model="teeth10")$x)
     for (x in ts) {
       G <- floor(runif(1, 5, 40))
       cpts.multi.eta.pval <- multiscale.localPrune(x, G, rule="pval", alpha=alpha,
@@ -118,11 +118,11 @@ test_that("Increased penalty does not increase number of cpts", {
     alpha <- runif(1, 0, 1)
     eta <- runif(1, 0, 1)
     epsilon <- runif(1, 0, 1)
-    ts <- list(testData(model="blocks"),
-               testData(model="fms"),
-               testData(model="mix"),
-               testData(model="stairs10"),
-               testData(model="teeth10"))
+    ts <- list(testData(model="blocks")$x,
+               testData(model="fms")$x,
+               testData(model="mix")$x,
+               testData(model="stairs10")$x,
+               testData(model="teeth10")$x)
     for (x in ts) {
       G <- floor(runif(1, 5, 40))
       cpts.multi.eta.pval <- cpts.multi.eta.peak <-

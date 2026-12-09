@@ -119,6 +119,26 @@ exhaust_sc <- function(cand, sub_sums, strength, log_penalty, n, auc, min_cost) 
     .Call(`_mosum_exhaust_sc`, cand, sub_sums, strength, log_penalty, n, auc, min_cost)
 }
 
+rolling_sum_mv <- function(x, G) {
+    .Call(`_mosum_rolling_sum_mv`, x, G)
+}
+
+rolling_cov_mv <- function(x, G, rolling_sums) {
+    .Call(`_mosum_rolling_cov_mv`, x, G, rolling_sums)
+}
+
+quadform_mv <- function(A_list, X, time_offset = 0L) {
+    .Call(`_mosum_quadform_mv`, A_list, X, time_offset)
+}
+
+extract_sub_mv <- function(cand, x) {
+    .Call(`_mosum_extract_sub_mv`, cand, x)
+}
+
+exhaust_sc_mv <- function(cand, sub_sums1, sub_sums2, strength, log_penalty, n, auc, min_cost) {
+    .Call(`_mosum_exhaust_sc_mv`, cand, sub_sums1, sub_sums2, strength, log_penalty, n, auc, min_cost)
+}
+
 #' equivalent to rollsum(x, k=G, fill=NA, align="left") in the package zoo, 
 #' but optimized for speed
 #' @keywords internal

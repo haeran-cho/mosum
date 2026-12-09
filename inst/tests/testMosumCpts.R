@@ -3,11 +3,11 @@ N_TEST <- 5 # replications of tests with random input data
 test_that("Set of detected change points increases with decreasing epsilon", {
   for (i in 1:N_TEST) {
     alpha <- runif(1, 0, 1)
-    ts <- list(testData(model="blocks"),
-               testData(model="fms"),
-               testData(model="mix"),
-               testData(model="stairs10"),
-               testData(model="teeth10"))
+    ts <- list(testData(model="blocks")$x,
+               testData(model="fms")$x,
+               testData(model="mix")$x,
+               testData(model="stairs10")$x,
+               testData(model="teeth10")$x)
     for (x in ts) {
       cpts.prev <- numeric(0)
       cpts.prev.b <- numeric(0) # Include boundary extension
@@ -29,11 +29,11 @@ test_that("Set of detected change points increases with decreasing epsilon", {
 test_that("Set of detected change points increases with decreasing eta", {
   for (i in 1:N_TEST) {
     alpha <- runif(1, 0, 1)
-    ts <- list(testData(model="blocks"),
-               testData(model="fms"),
-               testData(model="mix"),
-               testData(model="stairs10"),
-               testData(model="teeth10"))
+    ts <- list(testData(model="blocks")$x,
+               testData(model="fms")$x,
+               testData(model="mix")$x,
+               testData(model="stairs10")$x,
+               testData(model="teeth10")$x)
     for (x in ts) {
       cpts.prev <- numeric(0)
       cpts.prev.b <- numeric(0) # Include boundary extension

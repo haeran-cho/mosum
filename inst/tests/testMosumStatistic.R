@@ -21,17 +21,13 @@ test_that("Asymmetric MOSUM bandwidth margins are consistent", {
     expect_error(mosum(x, G=10, G.right=0))
     expect_error(mosum(x, G=n, G.right=10))
     expect_error(mosum(x, G=10, G.right=n))
-    # G = n/2
-    m.nHalf1 <- mosum(x, G=floor(n/2), boundary.extension=FALSE)$stat
-    expect_equal(sum(!is.na(m.nHalf1)),1 + (n %% 2))
-    m.nHalf2 <- mosum(x, G=floor(n/2)+1, boundary.extension=FALSE)$stat
-    expect_true(all(is.na(m.nHalf2)))
-    m.nHalf3 <- mosum(x, G=floor(n/2)+1,
-                      G.right=floor(n/2), boundary.extension=FALSE)$stat
-    expect_equal(sum(!is.na(m.nHalf3)), n %% 2)
-    m.nHalf4 <- mosum(x, G=floor(n/2),
-                      G.right=floor(n/2)+1, boundary.extension=FALSE)$stat
-    expect_equal(sum(!is.na(m.nHalf4)), n %% 2)
+    # G >= n/2 is rejected
+    expect_error(mosum(x, G=ceiling(n/2)), 'smaller than length')
+    expect_error(mosum(x, G=10, G.right=ceiling(n/2)), 'smaller than length')
+    # largest admissible bandwidth
+    G.max <- ceiling(n/2) - 1
+    m.max <- mosum(x, G=G.max, boundary.extension=FALSE)$stat
+    expect_equal(sum(!is.na(m.max)), n - 2*G.max + 1)
     # G random
     G.left <- floor(runif(1, 5, n/8))
     G.right <- floor(runif(1, 5, n/8))

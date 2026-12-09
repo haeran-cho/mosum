@@ -65,6 +65,7 @@ multiscale.bottomUp <- function(x, G = bandwidths.default(length(x), G.min = max
                                 threshold = c('critical.value', 'custom'), 
                                 alpha = 0.1, threshold.function = NULL, eta = 0.4, 
                                 do.confint = FALSE, level = 0.05, N_reps = 1000, ...) {
+  if (NCOL(x) > 1) stop('Expecting univariate data; for multivariate data, use multiscale.localPrune.mv()')
   
   threshold <- match.arg(threshold)
 

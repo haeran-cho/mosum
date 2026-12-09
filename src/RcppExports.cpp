@@ -184,6 +184,74 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// rolling_sum_mv
+NumericMatrix rolling_sum_mv(const NumericMatrix& x, unsigned G);
+RcppExport SEXP _mosum_rolling_sum_mv(SEXP xSEXP, SEXP GSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const NumericMatrix& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< unsigned >::type G(GSEXP);
+    rcpp_result_gen = Rcpp::wrap(rolling_sum_mv(x, G));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rolling_cov_mv
+List rolling_cov_mv(const NumericMatrix& x, unsigned G, const NumericMatrix& rolling_sums);
+RcppExport SEXP _mosum_rolling_cov_mv(SEXP xSEXP, SEXP GSEXP, SEXP rolling_sumsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const NumericMatrix& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< unsigned >::type G(GSEXP);
+    Rcpp::traits::input_parameter< const NumericMatrix& >::type rolling_sums(rolling_sumsSEXP);
+    rcpp_result_gen = Rcpp::wrap(rolling_cov_mv(x, G, rolling_sums));
+    return rcpp_result_gen;
+END_RCPP
+}
+// quadform_mv
+NumericVector quadform_mv(List A_list, const NumericMatrix& X, int time_offset);
+RcppExport SEXP _mosum_quadform_mv(SEXP A_listSEXP, SEXP XSEXP, SEXP time_offsetSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< List >::type A_list(A_listSEXP);
+    Rcpp::traits::input_parameter< const NumericMatrix& >::type X(XSEXP);
+    Rcpp::traits::input_parameter< int >::type time_offset(time_offsetSEXP);
+    rcpp_result_gen = Rcpp::wrap(quadform_mv(A_list, X, time_offset));
+    return rcpp_result_gen;
+END_RCPP
+}
+// extract_sub_mv
+List extract_sub_mv(const IntegerVector& cand, const NumericMatrix& x);
+RcppExport SEXP _mosum_extract_sub_mv(SEXP candSEXP, SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const IntegerVector& >::type cand(candSEXP);
+    Rcpp::traits::input_parameter< const NumericMatrix& >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(extract_sub_mv(cand, x));
+    return rcpp_result_gen;
+END_RCPP
+}
+// exhaust_sc_mv
+List exhaust_sc_mv(const IntegerVector& cand, const NumericMatrix& sub_sums1, const NumericMatrix& sub_sums2, double strength, bool log_penalty, unsigned n, unsigned auc, double min_cost);
+RcppExport SEXP _mosum_exhaust_sc_mv(SEXP candSEXP, SEXP sub_sums1SEXP, SEXP sub_sums2SEXP, SEXP strengthSEXP, SEXP log_penaltySEXP, SEXP nSEXP, SEXP aucSEXP, SEXP min_costSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const IntegerVector& >::type cand(candSEXP);
+    Rcpp::traits::input_parameter< const NumericMatrix& >::type sub_sums1(sub_sums1SEXP);
+    Rcpp::traits::input_parameter< const NumericMatrix& >::type sub_sums2(sub_sums2SEXP);
+    Rcpp::traits::input_parameter< double >::type strength(strengthSEXP);
+    Rcpp::traits::input_parameter< bool >::type log_penalty(log_penaltySEXP);
+    Rcpp::traits::input_parameter< unsigned >::type n(nSEXP);
+    Rcpp::traits::input_parameter< unsigned >::type auc(aucSEXP);
+    Rcpp::traits::input_parameter< double >::type min_cost(min_costSEXP);
+    rcpp_result_gen = Rcpp::wrap(exhaust_sc_mv(cand, sub_sums1, sub_sums2, strength, log_penalty, n, auc, min_cost));
+    return rcpp_result_gen;
+END_RCPP
+}
 // rolling_sum
 NumericVector rolling_sum(const NumericVector& x, unsigned G);
 RcppExport SEXP _mosum_rolling_sum(SEXP xSEXP, SEXP GSEXP) {
@@ -227,6 +295,11 @@ static const R_CallMethodDef CallEntries[] = {
     {"_mosum_get_local_costs", (DL_FUNC) &_mosum_get_local_costs, 2},
     {"_mosum_setBitNumber", (DL_FUNC) &_mosum_setBitNumber, 1},
     {"_mosum_exhaust_sc", (DL_FUNC) &_mosum_exhaust_sc, 7},
+    {"_mosum_rolling_sum_mv", (DL_FUNC) &_mosum_rolling_sum_mv, 2},
+    {"_mosum_rolling_cov_mv", (DL_FUNC) &_mosum_rolling_cov_mv, 3},
+    {"_mosum_quadform_mv", (DL_FUNC) &_mosum_quadform_mv, 3},
+    {"_mosum_extract_sub_mv", (DL_FUNC) &_mosum_extract_sub_mv, 2},
+    {"_mosum_exhaust_sc_mv", (DL_FUNC) &_mosum_exhaust_sc_mv, 8},
     {"_mosum_rolling_sum", (DL_FUNC) &_mosum_rolling_sum, 2},
     {"_mosum_eta_criterion_help", (DL_FUNC) &_mosum_eta_criterion_help, 5},
     {NULL, NULL, 0}
