@@ -63,7 +63,7 @@ see \link[plot3D]{persp3D}
 3D Visualisation of multiscale MOSUM statistics.
 }
 \details{
-The visualisation is based on \link[plot3D]{persp3D}.
+The visualisation is based on \link[plot3D]{persp3D} and requires the package \code{plot3D} to be installed.
 MOSUM statistics computed with different bandwidths are rescaled
 for making them visually comparable.
 Rescaling is done either by dividing by their respective critical value at the significance level \code{alpha}
