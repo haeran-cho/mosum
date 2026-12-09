@@ -15,7 +15,7 @@
 #' then \code{set.seed(seed)} is called beforehand)
 #' @param ... further arguments to be parsed to \code{rand.gen}
 #' @return a list containing the following entries:
-#' \itemize{
+#' \describe{
 #' \item{x}{ a numeric vector containing a realisation of the piecewise time series model, 
 #' given as signal + noise}
 #' \item{mu}{ mean vector of piecewise stationary time series model }
@@ -69,7 +69,7 @@ testData <- function(model = c('custom', 'blocks', 'fms', 'mix', 'stairs10', 'te
 #' @param means use iff \code{model = "custom"}; a numeric vector for the means of the piecewise stationary segments
 #' @param sds use iff \code{model = "custom"}; a numeric vector for the deviation scaling of the piecewise stationary segments.
 #' @return a list containing the following entries:
-#' \itemize{
+#' \describe{
 #'   \item{mu_t}{ mean vector of piecewise stationary model time series}
 #'   \item{sigma_t}{ deviation scaling vector of piecewise stationary model time series}
 #' }

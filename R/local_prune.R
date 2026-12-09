@@ -18,12 +18,12 @@
 #' @param eta,epsilon see \link[mosum]{mosum}
 #' @param rule string for the choice of sorting criterion for change point candidates in merging step. 
 #' Possible values are: 
-#' \itemize{
+#' \describe{
 #' \item{\code{"pval"}}{smallest p-value}
 #' \item{\code{"jump"}}{largest (rescaled) jump size}
 #' }
 #' @param penalty string specifying the type of penalty term to be used in Schwarz criterion; possible values are:
-#' \itemize{
+#' \describe{
 #' \item{\code{"log"}}{use \code{penalty = log(length(x))^pen.exp}}
 #' \item{\code{"polynomial"}}{use \code{penalty = length(x)^pen.exp}}
 #' }
@@ -429,14 +429,14 @@ detect.interval <- function(all.cpts, est.cpts) {
 #' @method plot multiscale.cpts
 #' @param x a \code{multiscale.cpts} object
 #' @param display which to be plotted against the estimated change point locations; possible values are
-#' \itemize{
+#' \describe{
 #'    \item{\code{"data"}}{input time series is plotted along with the estimated piecewise constant signal}
 #'    \item{\code{"significance"}}{one minus the p-values associated with the detection of change point estimators
 #'    are represented as the height of vertical lines indicating their locations}
 #' }
 #' @param shaded string indicating which to display as shaded areas surrounding the estimated change point locations.
 #' Poissble values are 
-#' \itemize{
+#' \describe{
 #'    \item{\code{"bandwidth"}}{respective detection intervals are plotted} 
 #'    \item{\code{"CI"}}{bootstrap confidence intervals are plotted}
 #'    \item{\code{"none"}}{none is plotted}

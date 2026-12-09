@@ -18,7 +18,7 @@ multiscale.grid(
 
 \item{method}{how the asymmetric bandwidths are created;
 possible values are
-\itemize{
+\describe{
    \item{\code{'cartesian'}}{create all bandwidths in the Cartesian product of 
           bandwidths.left and bandwidths.right}
    \item{\code{'concatenate'}}{join bandwidths.left and bandwidths.right element-wise} 

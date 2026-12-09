@@ -25,7 +25,7 @@ relative to \code{length(x)}.}
 
 \item{var.est.method}{how the variance is estimated;
 possible values are
-\itemize{
+\describe{
    \item{\code{'custom'}}{a vector of \code{length(x)} is to be parsed by the user; use \code{var.custom} in this case to to so}
    \item{\code{'mosum'}}{both-sided MOSUM variance estimator}
    \item{\code{'mosum.min'}}{minimum of the sample variance estimates from the left and right summation windows}

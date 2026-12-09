@@ -13,7 +13,7 @@
 #' if \code{max(G, G.right)/min(G, G.right) > 4}, a warning message is generated
 #' @param var.est.method how the (local) covariance matrix is estimated;
 #' possible values are
-#' \itemize{
+#' \describe{
 #'    \item{\code{"mosum.diagonal"}}{diagonal matrix with the component-wise
 #'    MOSUM variance estimators on the diagonal, averaged over the left and right summation windows}
 #'    \item{\code{"mosum.full"}}{full MOSUM covariance estimator, averaged over the left and right summation windows;
@@ -32,7 +32,7 @@
 #' @param threshold string indicating which threshold should be used to determine significance;
 #' with \code{G = min(G, G.right)}, \code{K = min(G, G.right)/max(G, G.right)} and \code{e = -log(-log(1 - alpha))},
 #' possible values are
-#' \itemize{
+#' \describe{
 #'    \item{\code{"LHD-AP"}}{(default) Linearized High-Dimensional Approximate threshold
 #'    \code{sqrt(p) + sqrt(log(n/G)) + (log(log(n/G))/2 + log(2(K^2 + K + 1)/((K + 1)sqrt(pi))) + e)/(2 sqrt(log(n/G)))},
 #'    obtained by a Taylor expansion of the HD-AP threshold. It always yields fewer false positives than HD-AP
@@ -54,7 +54,7 @@
 #' use iff \code{threshold = "custom"}
 #' @param criterion string indicating how to determine whether each point \code{k} at which MOSUM statistic
 #' exceeds the threshold is a change point; possible values are
-#' \itemize{
+#' \describe{
 #'    \item{\code{"eta"}}{there is no larger exceeding in an \code{eta*G} environment of \code{k}}
 #'    \item{\code{"epsilon"}}{\code{k} is the maximum of its local exceeding environment, which has at least size \code{epsilon*G}}
 #' }
@@ -512,7 +512,7 @@ mv.plot.data <- function(x, time, cpts, cpts.col, xlab, ...) {
 #' @method plot mosum.mv.cpts
 #' @param x a \code{mosum.mv.cpts} object
 #' @param display which to be plotted against the change point estimators; possible values are
-#' \itemize{
+#' \describe{
 #'    \item{\code{"data"}}{input time series is plotted along with the estimated piecewise constant signal}
 #'    \item{\code{"mosum"}}{MOSUM statistic values are plotted along with the threshold}
 #' }

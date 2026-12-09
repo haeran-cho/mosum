@@ -7,9 +7,10 @@
 #' @param G.max integer for the maximal allowed bandwidth
 #' @param p integer for the dimension of the data; the minimal bandwidth is not
 #' chosen smaller than \code{p} (relevant for \link[mosum]{multiscale.localPrune.mv})
-#' @details Returns an integer vector of bandwidths (G_1,...,G_m), 
-#' with G_0 = G_1 = max(\code{p}, \code{G.min}, 2/3*\code{d.min}), G_{j+1} = G_{j-1} + G_j (for j = 1, ..., m-1)
-#' and m satisfying G_m <= \code{G.max} while G_{m+1} > \code{G.max}.
+#' @details Returns an integer vector of bandwidths \eqn{(G_1, \ldots, G_m)},
+#' with \eqn{G_0 = G_1 = \max(p, G_{min}, 2 d_{min} / 3)}{G_0 = G_1 = max(p, G.min, 2/3*d.min)}
+#' and \eqn{G_{j+1} = G_{j-1} + G_j}{G_(j+1) = G_(j-1) + G_j} for \eqn{j = 1, \ldots, m-1},
+#' where \eqn{m} satisfies \eqn{G_m \le G_{max}}{G_m <= G.max} while \eqn{G_{m+1} > G_{max}}{G_(m+1) > G.max}.
 #' @return an integer vector of bandwidths
 #' @references A. Meier, C. Kirch and H. Cho (2021)
 #' mosum: A Package for Moving Sums in Change-point Analysis.
@@ -39,7 +40,7 @@ bandwidths.default <- function(n, d.min = 10, G.min = 10, G.max = min(n/2, n^(2/
 #' @param bandwidths.right right parts of the bandwidths
 #' @param method how the asymmetric bandwidths are created;
 #' possible values are
-#' \itemize{
+#' \describe{
 #'    \item{\code{'cartesian'}}{create all bandwidths in the Cartesian product of 
 #'           bandwidths.left and bandwidths.right}
 #'    \item{\code{'concatenate'}}{join bandwidths.left and bandwidths.right element-wise} 

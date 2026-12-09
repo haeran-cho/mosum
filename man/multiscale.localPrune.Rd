@@ -49,13 +49,13 @@ threshold of significance for different bandwidths \code{(G_l, G_r)}; use iff \c
 
 \item{rule}{string for the choice of sorting criterion for change point candidates in merging step. 
 Possible values are: 
-\itemize{
+\describe{
 \item{\code{"pval"}}{smallest p-value}
 \item{\code{"jump"}}{largest (rescaled) jump size}
 }}
 
 \item{penalty}{string specifying the type of penalty term to be used in Schwarz criterion; possible values are:
-\itemize{
+\describe{
 \item{\code{"log"}}{use \code{penalty = log(length(x))^pen.exp}}
 \item{\code{"polynomial"}}{use \code{penalty = length(x)^pen.exp}}
 }}
